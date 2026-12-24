@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Timer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo" aria-hidden="true">⏱️</span>
+      <div>
+        <h1>Focus Timer</h1>
+        <p id="greeting">Welcome back</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="settingsBtn" class="pill">⚙️ Settings</button>
+      <button id="theme" class="pill">☀️ Light</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card timer">
+      <div class="modes">
+        <button class="mode active" data-mode="focus">Focus</button>
+        <button class="mode" data-mode="short">Short break</button>
+        <button class="mode" data-mode="long">Long break</button>
+      </div>
+
+      <div class="ring">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+              <stop class="stop1" offset="0"/>
+              <stop class="stop2" offset="1"/>
+            </linearGradient>
+          </defs>
+          <circle class="track" cx="60" cy="60" r="54"/>
+          <circle id="bar" class="bar" cx="60" cy="60" r="54"/>
+        </svg>
+        <div class="ring-text">
+          <span id="time">25:00</span>
+          <small id="label">Time to focus</small>
+        </div>
+      </div>
+
+      <p class="now">🎯 <span id="current">Add a task to get started</span></p>
+
+      <div class="controls">
+        <button id="start" class="primary">Start</button>
+        <button id="reset">Reset</button>
+        <button id="skip">Skip</button>
+      </div>
+      <p class="hint">Space: start or pause &nbsp;·&nbsp; R: reset</p>
+
+      <form id="settings" hidden>
+        <label>Focus <input id="set-focus" type="number" min="1" max="90" required></label>
+        <label>Short <input id="set-short" type="number" min="1" max="30" required></label>
+        <label>Long <input id="set-long" type="number" min="1" max="60" required></label>
+        <button class="primary">Save</button>
+      </form>
+    </section>
+
+    <div class="side">
+      <section class="stats">
+        <div class="card"><i aria-hidden="true">🔥</i><strong id="sessions">0</strong><span>Sessions today</span></div>
+        <div class="card"><i aria-hidden="true">⏳</i><strong id="minutes">0</strong><span>Minutes focused</span></div>
+        <div class="card"><i aria-hidden="true">✅</i><strong id="completed">0</strong><span>Tasks done</span></div>
+      </section>
+
+      <section class="card goal">
+        <div><h2>Daily goal</h2><span id="goalText">0 / 4 sessions</span></div>
+        <progress id="goal" max="4" value="0">0 of 4</progress>
+      </section>
+
+      <section class="card">
+        <h2>Tasks</h2>
+        <form id="form">
+          <input id="input" type="text" placeholder="What are you working on?" maxlength="80" autocomplete="off" required>
+          <button class="primary">Add</button>
+        </form>
+        <ul id="list"></ul>
+        <p id="empty">No tasks yet. Add one above.</p>
+        <button id="clear" class="pill" hidden>Clear completed</button>
+      </section>
+    </div>
+  </main>
+  <footer>Stay focused, one session at a time.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
